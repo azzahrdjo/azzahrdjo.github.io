@@ -117,9 +117,60 @@ window.addEventListener('DOMContentLoaded', () => {
 document.getElementById('btn-confetti').addEventListener('click', () => launchConfetti(150));
 document.getElementById('btn-hero-confetti').addEventListener('click', () => launchConfetti(170));
 
-// === 2. Interaksi Karakter My Little Pony ===
+// === 2. Interaksi & Suara Karakter My Little Pony ===
 const ponyBubble = document.getElementById('pony-bubble');
-const ponyActors = document.querySelectorAll('.pony-actor, .pony-pegasus');
+const ponyActors = document.querySelectorAll('.pony-actor, .hero-pony-item');
+
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  return audioCtx;
+}
+
+// Suara "tring tring" ceria saat karakter pony diklik
+function playPonySound() {
+  const ctxAudio = getAudioContext();
+  if (!ctxAudio) return;
+
+  const now = ctxAudio.currentTime;
+  const bellHits = [
+    { time: 0, baseFreq: 1318.51, overtone: 2637.02 },    // Tring 1 (E6 + E7)
+    { time: 0.16, baseFreq: 1567.98, overtone: 3135.96 }  // Tring 2 (G6 + G7)
+  ];
+
+  bellHits.forEach((hit) => {
+    const start = now + hit.time;
+    const duration = 0.45;
+
+    [hit.baseFreq, hit.overtone].forEach((freq, idx) => {
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, start);
+
+      const peak = idx === 0 ? 0.22 : 0.1;
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(peak, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, start + duration);
+
+      osc.connect(gain);
+      gain.connect(ctxAudio.destination);
+
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    });
+  });
+}
 
 ponyActors.forEach((pony) => {
   pony.addEventListener('click', () => {
@@ -134,6 +185,7 @@ ponyActors.forEach((pony) => {
     void pony.offsetWidth; // trigger reflow
     pony.classList.add('jump');
 
+    playPonySound();
     launchConfetti(45);
   });
 });

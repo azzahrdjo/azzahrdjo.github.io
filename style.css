@@ -407,29 +407,59 @@ main {
   transform: translateY(-3px);
 }
 
-/* Flying Pegasus across Hero */
+/* Parade Semua Karakter Pony Bergerak & Lompat-lompat di Hero */
 .flying-pony-track {
   position: relative;
-  height: 85px;
-  margin-top: 24px;
+  margin-top: 28px;
+  padding: 12px 4px 6px;
+  overflow: hidden;
 }
 
-.pony-pegasus {
-  position: absolute;
-  top: 0;
-  left: -130px;
-  width: 120px;
-  animation: flyAcross 13s linear infinite;
+.hero-pony-parade {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-pony-item {
+  background: transparent;
+  border: none;
+  padding: 0;
   cursor: pointer;
-  pointer-events: auto;
+  transition: transform 0.2s ease;
 }
 
-@keyframes flyAcross {
-  0% { transform: translateX(0) translateY(8px); }
-  25% { transform: translateX(30vw) translateY(-14px); }
-  50% { transform: translateX(60vw) translateY(10px); }
-  75% { transform: translateX(85vw) translateY(-12px); }
-  100% { transform: translateX(115vw) translateY(6px); }
+.hero-pony-item:hover {
+  transform: scale(1.12);
+}
+
+.hero-pony-item.jump {
+  animation: ponyJump 0.6s ease !important;
+}
+
+.pony-parade-img {
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 12px rgba(147, 51, 234, 0.18));
+}
+
+.hop-1 { animation: ponyHopMove 1.8s ease-in-out infinite 0s; }
+.hop-2 { animation: ponyHopMove 2.1s ease-in-out infinite 0.25s; }
+.hop-3 { animation: ponyHopMove 2.3s ease-in-out infinite 0.5s; }
+.hop-4 { animation: ponyHopMove 1.6s ease-in-out infinite 0.15s; }
+.hop-5 { animation: ponyHopMove 1.9s ease-in-out infinite 0.4s; }
+.hop-6 { animation: ponyHopMove 2.2s ease-in-out infinite 0.65s; }
+.hop-7 { animation: ponyHopMove 1.75s ease-in-out infinite 0.3s; }
+
+@keyframes ponyHopMove {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  25% { transform: translateY(-18px) translateX(6px) rotate(3deg); }
+  50% { transform: translateY(0) translateX(0) rotate(0deg); }
+  75% { transform: translateY(-14px) translateX(-6px) rotate(-3deg); }
 }
 
 /* Profil & TKJ Grid */
@@ -529,11 +559,11 @@ main {
 
 .ponies-meadow {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 24px;
-  padding: 12px 8px;
+  padding: 16px 8px;
 }
 
 .pony-actor {
@@ -543,7 +573,7 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   transition: transform 0.2s;
 }
 
@@ -555,10 +585,21 @@ main {
   animation: ponyJump 0.6s ease;
 }
 
-.pony-svg {
+.pony-avatar-frame {
   width: 145px;
-  height: auto;
-  filter: drop-shadow(0 8px 14px rgba(147, 51, 234, 0.18));
+  height: 145px;
+  background: transparent;
+  border: none;
+  display: grid;
+  place-items: center;
+}
+
+.pony-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 10px 14px rgba(147, 51, 234, 0.18));
 }
 
 .pony-label {
