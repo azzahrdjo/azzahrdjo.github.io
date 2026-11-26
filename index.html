@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azzahra Pramesti | XII TKJ Bangun Nusa Bangsa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Confetti Canvas untuk sambutan awal -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Dekorasi Langit Pastel & Awan Bergerak -->
+  <div class="sky-decor" aria-hidden="true">
+    <div class="rainbow-arc"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="sparkles-layer" id="sparkles-layer"></div>
+  </div>
+
+  <!-- Toast Sambutan Awal -->
+  <div class="welcome-toast" id="welcome-toast" role="status">
+    <span class="toast-icon">🦄✨</span>
+    <div>
+      <strong>Selamat Datang!</strong>
+      <p>Halo! Kamu memasuki dunia pastel Azzahra Pramesti 💖</p>
+    </div>
+    <button class="toast-close" id="toast-close" aria-label="Tutup sambutan">&times;</button>
+  </div>
+
+  <!-- Navigasi -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#beranda" class="brand">
+        <span class="brand-pony">🦄</span>
+        <span>Azzahra Pramesti</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#profil">Profil &amp; TKJ</a>
+        <a href="#karakter">Pony Stage</a>
+        <a href="#galeri">Galeri Foto</a>
+      </nav>
+      <button class="btn-confetti" id="btn-confetti" type="button">
+        🎉 Confetti!
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="beranda" class="hero section">
+      <div class="hero-card glass-card">
+        <div class="hero-badge">✨ Friendship &amp; Technology ✨</div>
+        <h1 class="hero-title">Azzahra Pramesti</h1>
+        <p class="hero-subtitle">
+          Teknik Komputer dan Jaringan &bull; <strong>Kelas XII</strong> &bull;
+          <strong>Bangun Nusa Bangsa</strong>
+        </p>
+        <p class="hero-desc">
+          Selamat datang di halaman personal bertema <em>My Little Pony</em> dengan nuansa pastel yang ceria, penuh warna, dan semangat belajar jaringan komputer!
+        </p>
+        <div class="hero-actions">
+          <a href="#galeri" class="btn-primary">📸 Lihat Galeri Foto</a>
+          <button type="button" class="btn-secondary" id="btn-hero-confetti">
+            🌈 Tabur Confetti Lagi
+          </button>
+        </div>
+
+        <!-- Pegasus terbang melintasi hero -->
+        <div class="flying-pony-track" aria-hidden="true">
+          <div class="pony-sprite pony-pegasus" title="Klik aku!" data-quote="Terbang tinggi meraih mimpi di TKJ! 🌈">
+            <svg viewBox="0 0 160 130" class="pony-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sayap -->
+              <path class="wing-flap" d="M68 58 C42 28, 22 36, 36 58 C24 58, 28 74, 52 72 Z" fill="#ffffff" stroke="#7dd3fc" stroke-width="3"/>
+              <!-- Ekor -->
+              <path class="tail-swish" d="M35 78 C12 72, 10 98, 28 104 C18 110, 34 118, 44 102 Z" fill="url(#rainbowGrad1)"/>
+              <!-- Kaki -->
+              <rect x="52" y="92" width="12" height="26" rx="6" fill="#bae6fd"/>
+              <rect x="70" y="94" width="12" height="24" rx="6" fill="#7dd3fc"/>
+              <rect x="92" y="92" width="12" height="26" rx="6" fill="#bae6fd"/>
+              <!-- Badan -->
+              <ellipse cx="76" cy="80" rx="34" ry="22" fill="#bae6fd"/>
+              <!-- Cutie Mark -->
+              <circle cx="58" cy="80" r="6" fill="#fef08a"/>
+              <path d="M55 77 L61 83 M61 77 L55 83" stroke="#f472b6" stroke-width="2" stroke-linecap="round"/>
+              <!-- Leher & Kepala -->
+              <path d="M92 72 Q104 54 106 44 L120 50 Q114 70 102 82 Z" fill="#bae6fd"/>
+              <circle cx="116" cy="48" r="18" fill="#bae6fd"/>
+              <!-- Telinga -->
+              <path d="M104 34 L108 18 L118 32 Z" fill="#bae6fd" stroke="#7dd3fc" stroke-width="2"/>
+              <!-- Surai -->
+              <path d="M104 30 C88 26, 84 44, 96 52 C84 54, 86 68, 98 68 C100 54, 108 42, 118 34 Z" fill="url(#rainbowGrad1)"/>
+              <!-- Mata -->
+              <ellipse cx="122" cy="46" rx="5" ry="7" fill="#1e293b"/>
+              <circle cx="124" cy="44" r="2.2" fill="#ffffff"/>
+              <circle cx="121" cy="49" r="1" fill="#ffffff"/>
+              <!-- Pipi & Senyum -->
+              <ellipse cx="116" cy="54" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.7"/>
+              <path d="M124 55 Q129 58 132 54" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="rainbowGrad1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f472b6"/>
+                  <stop offset="50%" stop-color="#facc15"/>
+                  <stop offset="100%" stop-color="#60a5fa"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profil & Jurusan TKJ -->
+    <section id="profil" class="section">
+      <div class="section-header">
+        <h2>🌸 Profil &amp; Jurusan</h2>
+        <p>Mengenal lebih dekat Azzahra Pramesti di Bangun Nusa Bangsa</p>
+      </div>
+
+      <div class="profile-grid">
+        <article class="glass-card profile-card">
+          <div class="profile-avatar">
+            <span>👩‍💻</span>
+          </div>
+          <h3>Azzahra Pramesti</h3>
+          <ul class="info-list">
+            <li><span>🎓 Sekolah:</span> <strong>Bangun Nusa Bangsa</strong></li>
+            <li><span>🏫 Kelas:</span> <strong>XII (Dua Belas)</strong></li>
+            <li><span>🌐 Jurusan:</span> <strong>Teknik Komputer &amp; Jaringan (TKJ)</strong></li>
+            <li><span>🦄 Tema Favorit:</span> <strong>My Little Pony Pastel</strong></li>
+          </ul>
+        </article>
+
+        <article class="glass-card tkj-card">
+          <h3>⚡ Dunia Teknik Komputer &amp; Jaringan</h3>
+          <p>
+            Sebagai siswi <strong>Kelas XII TKJ Bangun Nusa Bangsa</strong>, teknologi jaringan berpadu dengan kreativitas penuh warna pastel:
+          </p>
+          <div class="skill-tags">
+            <span class="tag tag-pink">🔌 Instalasi Jaringan LAN/WAN</span>
+            <span class="tag tag-lavender">📡 Konfigurasi Router &amp; Mikrotik</span>
+            <span class="tag tag-blue">🖥️ Administrasi Server</span>
+            <span class="tag tag-mint">🔧 Perakitan &amp; Troubleshooting PC</span>
+            <span class="tag tag-yellow">✨ Fiber Optic &amp; Keamanan Jaringan</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Karakter My Little Pony yang Bergerak-gerak -->
+    <section id="karakter" class="section">
+      <div class="section-header">
+        <h2>🦄 Padang Karakter My Little Pony</h2>
+        <p>Klik karakter pony di bawah ini untuk melihat mereka melompat &amp; menyapa!</p>
+      </div>
+
+      <div class="pony-stage glass-card">
+        <div class="pony-bubble" id="pony-bubble" aria-live="polite">
+          Klik salah satu Pony untuk mendengar sapaan manis! ✨
+        </div>
+
+        <div class="ponies-meadow">
+          <!-- Pony 1: Lavender Unicorn -->
+          <button
+            type="button"
+            class="pony-actor pony-bounce"
+            data-name="Twilight Pastel"
+            data-quote="Hai Azzahra! Semangat terus belajar jaringan di XII TKJ Bangun Nusa Bangsa! 💜✨"
+          >
+            <svg viewBox="0 0 150 140" class="pony-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ekor -->
+              <path class="tail-swish" d="M34 84 C12 78, 12 106, 30 112 C22 118, 36 122, 44 106 Z" fill="#c084fc"/>
+              <path class="tail-swish" d="M30 88 C18 88, 18 102, 32 106" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+              <!-- Kaki -->
+              <rect x="48" y="96" width="12" height="28" rx="6" fill="#e9d5ff"/>
+              <rect x="66" y="98" width="12" height="26" rx="6" fill="#d8b4fe"/>
+              <rect x="88" y="96" width="12" height="28" rx="6" fill="#e9d5ff"/>
+              <!-- Badan -->
+              <ellipse cx="74" cy="84" rx="33" ry="22" fill="#e9d5ff"/>
+              <!-- Cutie Mark Bintang -->
+              <polygon points="58,76 60,81 66,81 61,85 63,90 58,87 53,90 55,85 50,81 56,81" fill="#f472b6"/>
+              <!-- Leher & Kepala -->
+              <path d="M88 76 Q100 58 102 48 L116 54 Q110 74 98 86 Z" fill="#e9d5ff"/>
+              <circle cx="112" cy="52" r="18" fill="#e9d5ff"/>
+              <!-- Tanduk Unicorn -->
+              <polygon points="114,34 122,12 126,37" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>
+              <!-- Telinga -->
+              <path d="M100 38 L104 22 L113 35 Z" fill="#e9d5ff" stroke="#c084fc" stroke-width="2"/>
+              <!-- Surai -->
+              <path d="M102 34 C84 30, 80 50, 94 58 C82 60, 84 74, 96 74 C98 58, 106 46, 115 38 Z" fill="#9333ea"/>
+              <path d="M98 40 C88 42, 88 54, 96 58" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+              <!-- Mata -->
+              <ellipse cx="118" cy="50" rx="5" ry="7" fill="#1e293b"/>
+              <circle cx="120" cy="48" r="2.2" fill="#ffffff"/>
+              <ellipse cx="112" cy="58" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.8"/>
+              <path d="M120 59 Q125 62 128 58" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="pony-label">Twilight Pastel</span>
+          </button>
+
+          <!-- Pony 2: Pink Party Pony -->
+          <button
+            type="button"
+            class="pony-actor pony-trot"
+            data-name="Pinkie Pastel"
+            data-quote="Waktunya pesta confetti! Semoga sukses selalu untuk Azzahra Pramesti! 🎀🎉"
+          >
+            <svg viewBox="0 0 150 140" class="pony-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ekor mengembang -->
+              <path class="tail-swish" d="M35 82 C10 70, 6 96, 20 104 C12 114, 30 124, 44 108 Z" fill="#f472b6"/>
+              <!-- Kaki -->
+              <rect x="48" y="96" width="12" height="28" rx="6" fill="#fbcfe8"/>
+              <rect x="66" y="98" width="12" height="26" rx="6" fill="#f9a8d4"/>
+              <rect x="88" y="96" width="12" height="28" rx="6" fill="#fbcfe8"/>
+              <!-- Badan -->
+              <ellipse cx="74" cy="84" rx="33" ry="22" fill="#fbcfe8"/>
+              <!-- Cutie Mark Balon -->
+              <circle cx="55" cy="79" r="5" fill="#60a5fa"/>
+              <circle cx="63" cy="82" r="5" fill="#fde047"/>
+              <!-- Leher & Kepala -->
+              <path d="M88 76 Q100 58 102 48 L116 54 Q110 74 98 86 Z" fill="#fbcfe8"/>
+              <circle cx="112" cy="52" r="18" fill="#fbcfe8"/>
+              <!-- Telinga -->
+              <path d="M100 38 L104 22 L113 35 Z" fill="#fbcfe8" stroke="#f472b6" stroke-width="2"/>
+              <!-- Surai keriting -->
+              <path d="M102 32 C84 24, 76 44, 88 54 C78 60, 82 76, 98 72 C102 58, 108 46, 118 36 Z" fill="#ec4899"/>
+              <!-- Mata -->
+              <ellipse cx="118" cy="50" rx="5" ry="7" fill="#1e293b"/>
+              <circle cx="120" cy="48" r="2.2" fill="#ffffff"/>
+              <ellipse cx="112" cy="58" rx="4" ry="2.5" fill="#fb7185" opacity="0.6"/>
+              <path d="M119 59 Q124 64 129 58" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="pony-label">Pinkie Pastel</span>
+          </button>
+
+          <!-- Pony 3: Mint & Buttercup Pony -->
+          <button
+            type="button"
+            class="pony-actor pony-float"
+            data-name="Minty Shy"
+            data-quote="Jaringan stabil, hati pun senang! Friendship is Magic! 🌿💛"
+          >
+            <svg viewBox="0 0 150 140" class="pony-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sayap kecil -->
+              <path class="wing-flap" d="M68 62 C44 36, 26 44, 38 64 C28 64, 32 78, 54 76 Z" fill="#ffffff" stroke="#6ee7b7" stroke-width="2.5"/>
+              <!-- Ekor -->
+              <path class="tail-swish" d="M34 84 C12 78, 12 106, 30 112 C22 118, 36 122, 44 106 Z" fill="#fda4af"/>
+              <!-- Kaki -->
+              <rect x="48" y="96" width="12" height="28" rx="6" fill="#bbf7d0"/>
+              <rect x="66" y="98" width="12" height="26" rx="6" fill="#86efac"/>
+              <rect x="88" y="96" width="12" height="28" rx="6" fill="#bbf7d0"/>
+              <!-- Badan -->
+              <ellipse cx="74" cy="84" rx="33" ry="22" fill="#bbf7d0"/>
+              <!-- Cutie Mark Hati -->
+              <path d="M58 88 C52 83, 50 77, 55 75 C58 74, 60 77, 60 77 C60 77, 62 74, 65 75 C70 77, 68 83, 62 88 Z" fill="#fb7185"/>
+              <!-- Leher & Kepala -->
+              <path d="M88 76 Q100 58 102 48 L116 54 Q110 74 98 86 Z" fill="#bbf7d0"/>
+              <circle cx="112" cy="52" r="18" fill="#bbf7d0"/>
+              <!-- Telinga -->
+              <path d="M100 38 L104 22 L113 35 Z" fill="#bbf7d0" stroke="#34d399" stroke-width="2"/>
+              <!-- Surai -->
+              <path d="M102 34 C84 30, 80 50, 94 58 C82 60, 84 74, 96 74 C98 58, 106 46, 115 38 Z" fill="#fda4af"/>
+              <!-- Mata -->
+              <ellipse cx="118" cy="50" rx="5" ry="7" fill="#1e293b"/>
+              <circle cx="120" cy="48" r="2.2" fill="#ffffff"/>
+              <ellipse cx="112" cy="58" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.8"/>
+              <path d="M120 59 Q125 62 128 58" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="pony-label">Minty Shy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Foto -->
+    <section id="galeri" class="section">
+      <div class="section-header">
+        <h2>📸 Galeri Foto Kenangan</h2>
+        <p>Koleksi momen spesial Azzahra Pramesti &bull; Klik foto untuk memperbesar</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="photo-card glass-card" data-index="0">
+          <div class="photo-frame">
+            <img src="foto%201.jpeg" alt="Foto 1 - Azzahra Pramesti" loading="lazy" />
+            <span class="photo-sticker">🌟</span>
+          </div>
+          <figcaption>
+            <h3>Foto 1</h3>
+            <p>Momen spesial Azzahra Pramesti</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card glass-card" data-index="1">
+          <div class="photo-frame">
+            <img src="foto%202.jpeg" alt="Foto 2 - Azzahra Pramesti" loading="lazy" />
+            <span class="photo-sticker">🦄</span>
+          </div>
+          <figcaption>
+            <h3>Foto 2</h3>
+            <p>XII TKJ Bangun Nusa Bangsa</p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card glass-card" data-index="2">
+          <div class="photo-frame">
+            <img src="foto%203.jpeg" alt="Foto 3 - Azzahra Pramesti" loading="lazy" />
+            <span class="photo-sticker">💖</span>
+          </div>
+          <figcaption>
+            <h3>Foto 3</h3>
+            <p>Cerita indah penuh warna pastel</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal untuk Galeri -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Pratinjau Foto">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Tutup">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto sebelumnya">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto berikutnya">&#10095;</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>
+      Dibuat dengan 💖 &amp; ✨ untuk <strong>Azzahra Pramesti</strong> &mdash;
+      <strong>Kelas XII Teknik Komputer &amp; Jaringan</strong>, <strong>Bangun Nusa Bangsa</strong>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
